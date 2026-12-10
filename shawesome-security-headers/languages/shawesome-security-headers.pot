@@ -1,0 +1,1977 @@
+# Copyright (C) 2026 shawesome
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: shawesome Security Headers – Per-Site Headers for Single Sites and Multisite 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/shawesome-security-headers\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-10T19:18:28+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: shawesome-security-headers\n"
+
+#. Plugin Name of the plugin
+#: shawesome-security-headers.php
+#: includes/admin.php:706
+msgid "shawesome Security Headers – Per-Site Headers for Single Sites and Multisite"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: shawesome-security-headers.php
+msgid "https://github.com/shawesome-code/shawesome-security-headers"
+msgstr ""
+
+#. Description of the plugin
+#: shawesome-security-headers.php
+msgid "Reads the HTTP security headers a site already sends, adds missing ones, sets network minimums and collects Content Security Policy reports."
+msgstr ""
+
+#. Author of the plugin
+#: shawesome-security-headers.php
+msgid "shawesome"
+msgstr ""
+
+#. Author URI of the plugin
+#: shawesome-security-headers.php
+msgid "https://shawesome.de/"
+msgstr ""
+
+#: includes/admin-csp.php:26
+msgid "Off"
+msgstr ""
+
+#: includes/admin-csp.php:27
+msgid "No network policy is sent."
+msgstr ""
+
+#: includes/admin-csp.php:27
+msgid "No policy is sent. No reports are collected."
+msgstr ""
+
+#: includes/admin-csp.php:30
+msgid "Report only"
+msgstr ""
+
+#: includes/admin-csp.php:31
+msgid "Browsers report violations from all sites, but block nothing."
+msgstr ""
+
+#: includes/admin-csp.php:31
+msgid "Browsers report what the policy would block, but block nothing. Stay here until the reports are quiet."
+msgstr ""
+
+#: includes/admin-csp.php:34
+msgid "Enforce"
+msgstr ""
+
+#: includes/admin-csp.php:35
+msgid "Browsers enforce the hardening directives on every site."
+msgstr ""
+
+#: includes/admin-csp.php:35
+msgid "Browsers block everything the policy does not allow."
+msgstr ""
+
+#: includes/admin-csp.php:47
+msgid "Fallback for every type not listed"
+msgstr ""
+
+#: includes/admin-csp.php:48
+msgid "JavaScript"
+msgstr ""
+
+#: includes/admin-csp.php:49
+msgid "Stylesheets"
+msgstr ""
+
+#: includes/admin-csp.php:50
+msgid "Images"
+msgstr ""
+
+#: includes/admin-csp.php:51
+msgid "Web fonts"
+msgstr ""
+
+#: includes/admin-csp.php:52
+msgid "fetch, XHR, WebSocket"
+msgstr ""
+
+#: includes/admin-csp.php:53
+msgid "Audio and video"
+msgstr ""
+
+#: includes/admin-csp.php:54
+msgid "Embedded frames: videos, payment forms"
+msgstr ""
+
+#: includes/admin-csp.php:55
+msgid "Web workers and service workers"
+msgstr ""
+
+#: includes/admin-csp.php:56
+msgid "Web app manifests"
+msgstr ""
+
+#: includes/admin-csp.php:57
+msgid "Plugins in <object> and <embed>"
+msgstr ""
+
+#: includes/admin-csp.php:58
+msgid "Addresses for the <base> element"
+msgstr ""
+
+#: includes/admin-csp.php:59
+msgid "Where forms may be sent"
+msgstr ""
+
+#: includes/admin-csp.php:61
+msgid "Who may show this site in a frame. 'none' also blocks page builders such as Elementor."
+msgstr ""
+
+#: includes/admin-csp.php:62
+msgid "Loads http:// resources over HTTPS automatically. Only in Enforce; browsers ignore it in Report only."
+msgstr ""
+
+#: includes/admin-csp.php:75
+#: includes/admin-csp.php:77
+msgid "Mode"
+msgstr ""
+
+#: includes/admin-csp.php:84
+msgid "default"
+msgstr ""
+
+#. translators: %d: number of invalid sources
+#: includes/admin-csp.php:152
+#: includes/admin-csp.php:268
+#: includes/admin-csp.php:486
+msgid "No policy is sent."
+msgstr ""
+
+#: includes/admin-csp.php:164
+msgid "Does not arrive: visitors get the pages without the policy of this site, or with an older version of it."
+msgstr ""
+
+#: includes/admin-csp.php:165
+msgid "Does not arrive: visitors get the pages without the policy of the network, or with an older version of it."
+msgstr ""
+
+#: includes/admin-csp.php:173
+msgid "Usually a page cache causes this: clear it after each change of the policy, or let the server send the policy."
+msgstr ""
+
+#: includes/admin-csp.php:175
+msgid "Server configuration on the Overview tab"
+msgstr ""
+
+#: includes/admin-csp.php:252
+msgid "Preview after save"
+msgstr ""
+
+#: includes/admin-csp.php:253
+msgid "Last checked"
+msgstr ""
+
+#: includes/admin-csp.php:258
+#: includes/admin-csp.php:259
+msgid "Output"
+msgstr ""
+
+#: includes/admin-csp.php:267
+msgid "Preview updated."
+msgstr ""
+
+#. translators: %d: number of invalid sources
+#: includes/admin-csp.php:267
+#, php-format
+msgid "Invalid sources: %d"
+msgstr ""
+
+#: includes/admin-csp.php:270
+msgid "The header of this site with the values above. The network policy is sent on top."
+msgstr ""
+
+#: includes/admin-csp.php:274
+msgid "No policy found."
+msgstr ""
+
+#: includes/admin-csp.php:279
+#: includes/admin.php:1165
+#: includes/admin.php:1230
+msgid "Not checked yet."
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/admin-csp.php:281
+#, php-format
+msgid "What visitors got on %s, including the policies of the network and of other sources."
+msgstr ""
+
+#: includes/admin-csp.php:343
+msgid "'none' only stands alone, so it was removed."
+msgstr ""
+
+#: includes/admin-csp.php:439
+#: includes/admin-csp.php:779
+#: includes/admin-csp.php:1136
+#: includes/admin-csp.php:1455
+#: includes/admin-csp.php:1525
+#: includes/admin.php:118
+#: includes/admin.php:163
+#: includes/settings.php:68
+msgid "Sorry, you are not allowed to manage options for this site."
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:521
+#: includes/admin-csp.php:558
+#, php-format
+msgid "Remove %s"
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:576
+#, php-format
+msgid "Add %s, suggested by the network"
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:578
+#, php-format
+msgid "Do not add %s"
+msgstr ""
+
+#: includes/admin-csp.php:583
+msgid "added"
+msgstr ""
+
+#: includes/admin-csp.php:583
+msgid "suggested"
+msgstr ""
+
+#: includes/admin-csp.php:586
+#: includes/admin-csp.php:758
+#: includes/class-shawesome-sh-reports-table.php:162
+msgid "Show again"
+msgstr ""
+
+#: includes/admin-csp.php:586
+msgid "Hide"
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:590
+#, php-format
+msgid "suggestion %s"
+msgstr ""
+
+#: includes/admin-csp.php:599
+msgid "Suggested by the network. Added with the next save."
+msgstr ""
+
+#. translators: %d: number of hidden suggestions
+#: includes/admin-csp.php:606
+#, php-format
+msgid "Show %d hidden suggestion"
+msgid_plural "Show %d hidden suggestions"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: directive
+#: includes/admin-csp.php:627
+#, php-format
+msgid "Add source to %s"
+msgstr ""
+
+#: includes/admin-csp.php:630
+#: includes/admin-csp.php:974
+msgid "Add source…"
+msgstr ""
+
+#: includes/admin-csp.php:631
+#: includes/admin-csp.php:975
+msgid "Add"
+msgstr ""
+
+#: includes/admin-csp.php:647
+msgid "inline script"
+msgstr ""
+
+#: includes/admin-csp.php:648
+msgid "inline style"
+msgstr ""
+
+#: includes/admin-csp.php:651
+msgid "inline code"
+msgstr ""
+
+#: includes/admin-csp.php:654
+msgid "eval (inline code)"
+msgstr ""
+
+#: includes/admin-csp.php:680
+msgid "Suggestions"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/admin-csp.php:684
+#, php-format
+msgid "From reports of the last %d days. Anyone can send reports, so apply only origins you recognize. Apply adds a source with the next save; Ignore hides it for good; Delete removes its reports."
+msgstr ""
+
+#: includes/admin-csp.php:688
+msgid "No open suggestions."
+msgstr ""
+
+#. translators: 1: directive, 2: number of reports
+#: includes/admin-csp.php:704
+#, php-format
+msgid "%1$s · %2$s report"
+msgid_plural "%1$s · %2$s reports"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-csp.php:709
+msgid "Risky — not offered as one click."
+msgstr ""
+
+#. translators: %s: path of a page
+#: includes/admin-csp.php:713
+#, php-format
+msgid "Better: move the code on %s into a file. Add the source by hand only if you accept the risk."
+msgstr ""
+
+#: includes/admin-csp.php:715
+msgid "Better: move the code into a file. Add the source by hand only if you accept the risk."
+msgstr ""
+
+#: includes/admin-csp.php:722
+msgid "Undo"
+msgstr ""
+
+#: includes/admin-csp.php:722
+msgid "Apply"
+msgstr ""
+
+#: includes/admin-csp.php:727
+msgid "Added with the next save."
+msgstr ""
+
+#. translators: %d: number of ignored reports
+#: includes/admin-csp.php:736
+#, php-format
+msgid "Ignored (%d)"
+msgstr ""
+
+#: includes/admin-csp.php:757
+#: includes/class-shawesome-sh-reports-table.php:161
+msgid "Ignore"
+msgstr ""
+
+#: includes/admin-csp.php:759
+#: includes/class-shawesome-sh-reports-table.php:163
+msgid "Delete"
+msgstr ""
+
+#. translators: %d: number of open violations
+#: includes/admin-csp.php:844
+#, php-format
+msgid "%d open violation. In Enforce, browsers block it. Apply or ignore the suggestions first."
+msgid_plural "%d open violations. In Enforce, browsers block them. Apply or ignore the suggestions first."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-csp.php:852
+msgid "script-src allows 'unsafe-inline': partial protection against cross-site scripting."
+msgstr ""
+
+#: includes/admin-csp.php:853
+msgid "This policy is an allowlist. As long as script-src contains 'unsafe-inline', injected inline scripts still run, so it only partly protects against cross-site scripting. It does stop scripts and data from loading from hosts you did not allow."
+msgstr ""
+
+#: includes/admin-csp.php:860
+msgid "HTTPS"
+msgstr ""
+
+#: includes/admin-csp.php:870
+msgid "This site does not use HTTPS. Resources that are not available over HTTPS stop loading."
+msgstr ""
+
+#: includes/admin-csp.php:876
+#: includes/admin.php:1066
+msgid "Directives"
+msgstr ""
+
+#. translators: 1-3: example sources
+#: includes/admin-csp.php:881
+#, php-format
+msgid "Enter one source per entry, e.g. %1$s, %2$s or %3$s. Press Enter to add."
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:897
+#, php-format
+msgid "%s added. It is saved with the next save."
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:897
+#, php-format
+msgid "%s will not be added."
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:897
+#, php-format
+msgid "Suggestion %s hidden. It is saved with the next save."
+msgstr ""
+
+#. translators: %s: source
+#: includes/admin-csp.php:897
+#, php-format
+msgid "Suggestion %s shown again."
+msgstr ""
+
+#: includes/admin-csp.php:903
+#: includes/admin.php:523
+#: includes/admin.php:1222
+#: includes/class-shawesome-sh-sites-table.php:43
+msgid "Set externally"
+msgstr ""
+
+#: includes/admin-csp.php:906
+msgid "The server, a CDN or another plugin sends this policy as well. The plugin cannot change or remove it; browsers apply both."
+msgstr ""
+
+#: includes/admin-csp.php:914
+#: includes/admin.php:523
+msgid "Set by the network"
+msgstr ""
+
+#. translators: %s: mode of the policy
+#: includes/admin-csp.php:920
+#, php-format
+msgid "The network adds this policy (%s). The policy of the site cannot weaken it."
+msgstr ""
+
+#: includes/admin-csp.php:930
+msgid "Save the policy?"
+msgstr ""
+
+#: includes/admin-csp.php:931
+msgid "Browsers get this header with the next page they load:"
+msgstr ""
+
+#: includes/admin-csp.php:934
+#: includes/admin.php:1317
+msgid "Cancel"
+msgstr ""
+
+#: includes/admin-csp.php:935
+#: includes/admin-csp.php:945
+#: includes/admin-csp.php:1122
+#: includes/admin.php:1308
+#: includes/admin.php:1318
+#: includes/network.php:224
+msgid "Save Changes"
+msgstr ""
+
+#: includes/admin-csp.php:942
+#: includes/admin.php:1304
+msgid "Before you save"
+msgstr ""
+
+#: includes/admin-csp.php:944
+msgid "In Enforce, browsers block everything the policy does not allow. Check the preview, and save only sources you recognize."
+msgstr ""
+
+#: includes/admin-csp.php:965
+msgid "Add directive"
+msgstr ""
+
+#: includes/admin-csp.php:968
+msgid "Choose…"
+msgstr ""
+
+#: includes/admin-csp.php:973
+msgid "Sources of the new directive"
+msgstr ""
+
+#: includes/admin-csp.php:1000
+#: includes/network.php:69
+#: includes/network.php:100
+#: includes/settings.php:107
+msgid "Sorry, you are not allowed to manage options for this network."
+msgstr ""
+
+#: includes/admin-csp.php:1050
+msgid "Blocks <object> and <embed> plugins. Nothing on a normal WordPress site needs them."
+msgstr ""
+
+#: includes/admin-csp.php:1051
+msgid "Stops injected <base> tags from redirecting relative URLs."
+msgstr ""
+
+#: includes/admin-csp.php:1056
+msgid "The network policy is sent as its own policy on every site. Sites can add their own policy on top, but cannot weaken this one; browsers apply all policies at once. It contains hardening directives only, so it does not block normal content."
+msgstr ""
+
+#: includes/admin-csp.php:1064
+msgid "Hardening directives"
+msgstr ""
+
+#: includes/admin-csp.php:1079
+msgid "Not set"
+msgstr ""
+
+#: includes/admin-csp.php:1091
+msgid "Recommended sources"
+msgstr ""
+
+#: includes/admin-csp.php:1092
+msgid "Sources the sites of the network commonly need, such as a shared CDN or font service. Each site sees them as suggestions in its own policy and decides whether to add them; nothing is added automatically. Only hosts and schemes can be suggested."
+msgstr ""
+
+#: includes/admin-csp.php:1110
+msgid "Header sent on every site"
+msgstr ""
+
+#: includes/admin-csp.php:1165
+msgid "Last 24 hours"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/admin-csp.php:1169
+#, php-format
+msgid "Last %d days"
+msgstr ""
+
+#: includes/admin-csp.php:1204
+#: includes/class-shawesome-sh-reports-table.php:124
+#: includes/class-shawesome-sh-reports-table.php:287
+#: includes/class-shawesome-sh-sites-table.php:41
+msgid "Site"
+msgstr ""
+
+#: includes/admin-csp.php:1205
+#: includes/admin.php:1373
+#: includes/class-shawesome-sh-reports-table.php:287
+msgid "Network"
+msgstr ""
+
+#: includes/admin-csp.php:1218
+msgid "Content Security Policy is off, so browsers send no reports."
+msgstr ""
+
+#: includes/admin-csp.php:1224
+msgid "Reports of the site policy are turned off."
+msgstr ""
+
+#: includes/admin-csp.php:1226
+msgid "Change in Settings"
+msgstr ""
+
+#: includes/admin-csp.php:1236
+#: includes/class-shawesome-sh-reports-table.php:131
+msgid "Directive"
+msgstr ""
+
+#: includes/admin-csp.php:1238
+msgid "All directives"
+msgstr ""
+
+#: includes/admin-csp.php:1243
+msgid "Period"
+msgstr ""
+
+#: includes/admin-csp.php:1250
+#: includes/class-shawesome-sh-reports-table.php:127
+msgid "Policy"
+msgstr ""
+
+#: includes/admin-csp.php:1252
+msgid "All policies"
+msgstr ""
+
+#: includes/admin-csp.php:1258
+msgid "Search host or page"
+msgstr ""
+
+#: includes/admin-csp.php:1259
+msgid "Search host or page…"
+msgstr ""
+
+#: includes/admin-csp.php:1260
+msgid "Filter"
+msgstr ""
+
+#: includes/admin-csp.php:1267
+msgid "Clear reports of all sites"
+msgstr ""
+
+#: includes/admin-csp.php:1267
+msgid "Clear reports"
+msgstr ""
+
+#: includes/admin-csp.php:1286
+msgid "Count: reports received, not visitors. One page view can send several reports."
+msgstr ""
+
+#: includes/admin-csp.php:1287
+msgid "Pages: the first ten pages it occurred on, without query strings."
+msgstr ""
+
+#: includes/admin-csp.php:1288
+msgid "Allowed now: the current policy of the site allows it, for example after adding the source."
+msgstr ""
+
+#: includes/admin-csp.php:1292
+msgid "Rows are deleted after Last seen, after the retention period each site sets. No IP addresses are stored."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/admin-csp.php:1295
+#, php-format
+msgid "Rows are deleted %d days after Last seen. No IP addresses are stored."
+msgstr ""
+
+#: includes/admin-csp.php:1333
+msgid "M j"
+msgstr ""
+
+#: includes/admin-csp.php:1337
+msgid "Reports per day"
+msgstr ""
+
+#. translators: 1: number of reports, 2: number of days
+#: includes/admin-csp.php:1341
+#, php-format
+msgid "%1$s report in the last %2$d days"
+msgid_plural "%1$s reports in the last %2$d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of reports
+#: includes/admin-csp.php:1345
+#, php-format
+msgid "%s dropped by the limit"
+msgid_plural "%s dropped by the limit"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-csp.php:1351
+msgid "No reports in this period."
+msgstr ""
+
+#. translators: 1: date, 2: number of reports, 3: number of dropped reports
+#: includes/admin-csp.php:1369
+#, php-format
+msgid "%1$s: %2$s reports, %3$s dropped"
+msgstr ""
+
+#: includes/admin-csp.php:1393
+msgid "Today"
+msgstr ""
+
+#: includes/admin-csp.php:1399
+#: includes/admin-csp.php:1414
+#: includes/admin.php:693
+#: includes/network.php:148
+#: includes/settings.php:157
+msgid "Reports"
+msgstr ""
+
+#. translators: %d: number of reports per minute
+#: includes/admin-csp.php:1403
+#, php-format
+msgid "Dropped: more than %d reports per minute"
+msgstr ""
+
+#: includes/admin-csp.php:1409
+msgid "Show as table"
+msgstr ""
+
+#: includes/admin-csp.php:1413
+msgid "Day"
+msgstr ""
+
+#: includes/admin-csp.php:1415
+msgid "Dropped"
+msgstr ""
+
+#. translators: %s: number of new violations, "50+" for 50 or more
+#: includes/admin-csp.php:1507
+#, php-format
+msgid "%s new Content Security Policy violation."
+msgid_plural "%s new Content Security Policy violations."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin-csp.php:1509
+msgid "View reports"
+msgstr ""
+
+#: includes/admin-csp.php:1510
+msgid "Dismiss"
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/admin-csp.php:1550
+#, php-format
+msgid "When a Content Security Policy is active, the browsers of visitors send reports about content the policy blocks, or would block, to this site. For each report, the site stores the directive, the origin of the blocked content (for example https://example.com), up to ten addresses of its own pages the report came from (without query strings) and when it occurred, summarized with a counter, for %d days after it last occurred. No IP addresses or other data that identify visitors are stored by this function. The web server may log the request like any other request."
+msgstr ""
+
+#: includes/admin.php:51
+#: includes/admin.php:52
+#: includes/admin.php:1523
+#: includes/network.php:40
+#: includes/network.php:41
+msgid "Security Headers"
+msgstr ""
+
+#: includes/admin.php:85
+#: includes/admin.php:694
+#: includes/network.php:149
+msgid "Settings"
+msgstr ""
+
+#: includes/admin.php:106
+msgid "WordPress.org Plugin Page &#187;"
+msgstr ""
+
+#: includes/admin.php:107
+msgid "Reviews"
+msgstr ""
+
+#: includes/admin.php:179
+msgid "Settings saved."
+msgstr ""
+
+#: includes/admin.php:180
+msgid "Check finished."
+msgstr ""
+
+#: includes/admin.php:181
+msgid "Reports deleted."
+msgstr ""
+
+#: includes/admin.php:182
+msgid "Reports updated."
+msgstr ""
+
+#: includes/admin.php:183
+msgid "The .htaccess was updated."
+msgstr ""
+
+#: includes/admin.php:184
+msgid "The .htaccess could not be written."
+msgstr ""
+
+#: includes/admin.php:185
+msgid "The site answered with a server error after the change, so the block was removed from the .htaccess again."
+msgstr ""
+
+#: includes/admin.php:186
+msgid "Visitors can download the .htaccess, so it would show the addresses of the sites of the network. The block for pages was removed again. Deny access to .ht files on the server in front of Apache, for example with \"location ~ /\\.ht { deny all; }\" in Nginx."
+msgstr ""
+
+#: includes/admin.php:205
+#: includes/class-shawesome-sh-reports-table.php:133
+msgid "Pages"
+msgstr ""
+
+#: includes/admin.php:206
+msgid "Pages as visitors get them"
+msgstr ""
+
+#: includes/admin.php:207
+msgid "Static files"
+msgstr ""
+
+#. translators: %s: error message
+#: includes/admin.php:211
+#, php-format
+msgid "The site could not reach itself; the server or a firewall may block loopback requests (%s)."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/admin.php:213
+#, php-format
+msgid "The request timed out (%s)."
+msgstr ""
+
+#. translators: %s: error message
+#: includes/admin.php:215
+#, php-format
+msgid "The SSL certificate could not be verified (%s)."
+msgstr ""
+
+#. translators: %s: HTTP status
+#: includes/admin.php:217
+#, php-format
+msgid "The site asks for a password (HTTP authentication, status %s)."
+msgstr ""
+
+#. translators: %s: HTTP status
+#: includes/admin.php:219
+#, php-format
+msgid "The site is in maintenance mode (status %s)."
+msgstr ""
+
+#. translators: %s: address
+#: includes/admin.php:221
+#, php-format
+msgid "The address redirects to another domain: %s"
+msgstr ""
+
+#. translators: %s: HTTP status
+#: includes/admin.php:223
+#, php-format
+msgid "The server answered with status %s."
+msgstr ""
+
+#: includes/admin.php:235
+msgid "Ignored by current browsers; in older ones it could leak data between sites. Content-Security-Policy replaces it. Remove it from the server configuration."
+msgstr ""
+
+#: includes/admin.php:236
+msgid "Browsers check Certificate Transparency on their own now. Safe to remove."
+msgstr ""
+
+#: includes/admin.php:237
+msgid "Removed from browsers, as a wrong pin could lock visitors out. Safe to remove."
+msgstr ""
+
+#: includes/admin.php:238
+msgid "Replaced by Permissions-Policy. Remove it from the server configuration."
+msgstr ""
+
+#: includes/admin.php:250
+msgid "Do not send"
+msgstr ""
+
+#: includes/admin.php:251
+msgid "The plugin leaves the header alone, e.g. because the web server already sends it."
+msgstr ""
+
+#: includes/admin.php:253
+msgid "Embedded services that need to know the embedding site can stop working, e.g. YouTube videos."
+msgstr ""
+
+#: includes/admin.php:254
+msgid "Only covers what WordPress delivers itself, such as pages and feeds. Uploads come directly from the web server, which has to send the header for them."
+msgstr ""
+
+#: includes/admin.php:258
+msgid "Who may show this site in a frame."
+msgstr ""
+
+#: includes/admin.php:259
+msgid "Embeds of posts in other websites keep working."
+msgstr ""
+
+#: includes/admin.php:262
+#: includes/admin.php:394
+msgid "Same domain only"
+msgstr ""
+
+#: includes/admin.php:263
+msgid "Only pages of this domain may frame the site. Page builders keep working."
+msgstr ""
+
+#: includes/admin.php:266
+msgid "Nobody"
+msgstr ""
+
+#: includes/admin.php:267
+msgid "No page may frame the site, not even its own."
+msgstr ""
+
+#: includes/admin.php:268
+msgid "Breaks Elementor and other page builders – their editors show the site in a frame."
+msgstr ""
+
+#: includes/admin.php:272
+msgid "The plugin leaves the header alone, e.g. because the web server already sends it or other websites should frame the site."
+msgstr ""
+
+#: includes/admin.php:277
+msgid "How much of the address is shared on links."
+msgstr ""
+
+#: includes/admin.php:280
+msgid "Balanced"
+msgstr ""
+
+#: includes/admin.php:281
+msgid "Full address within the site, only the domain to other websites, nothing from HTTPS to HTTP. Same as the browser default."
+msgstr ""
+
+#: includes/admin.php:284
+msgid "Nothing"
+msgstr ""
+
+#: includes/admin.php:285
+msgid "Sends nothing, not even within the site."
+msgstr ""
+
+#: includes/admin.php:289
+msgid "Within the site only"
+msgstr ""
+
+#: includes/admin.php:290
+msgid "Full address within the site, nothing to other websites."
+msgstr ""
+
+#: includes/admin.php:294
+msgid "Domain only, HTTPS-safe"
+msgstr ""
+
+#: includes/admin.php:295
+msgid "Only the domain, also within the site; nothing from HTTPS to HTTP."
+msgstr ""
+
+#: includes/admin.php:298
+msgid "Full address, HTTPS-safe"
+msgstr ""
+
+#: includes/admin.php:299
+msgid "Full address to all websites, nothing from HTTPS to HTTP."
+msgstr ""
+
+#: includes/admin.php:300
+msgid "Other websites see paths and query strings."
+msgstr ""
+
+#: includes/admin.php:303
+msgid "Full address everywhere"
+msgstr ""
+
+#: includes/admin.php:304
+msgid "Full address to all websites, also from HTTPS to HTTP."
+msgstr ""
+
+#: includes/admin.php:305
+msgid "Not recommended: paths and query strings can be read on the network."
+msgstr ""
+
+#: includes/admin.php:312
+msgid "Stops browsers guessing file types."
+msgstr ""
+
+#: includes/admin.php:316
+msgid "Enforce stated type"
+msgstr ""
+
+#: includes/admin.php:317
+msgid "Browsers stick to the type the server states."
+msgstr ""
+
+#: includes/admin.php:323
+msgid "Forces browsers to use HTTPS."
+msgstr ""
+
+#: includes/admin.php:325
+msgid "Only for sites fully on HTTPS. Browsers remember the header for the whole duration, so it cannot simply be turned off again."
+msgstr ""
+
+#: includes/admin.php:326
+msgid "This site does not use HTTPS, so the header is not sent. Browsers ignore it over HTTP."
+msgstr ""
+
+#: includes/admin.php:329
+msgid "One year"
+msgstr ""
+
+#: includes/admin.php:330
+msgid "Browsers only use HTTPS for this domain for a year."
+msgstr ""
+
+#: includes/admin.php:333
+msgid "Test"
+msgstr ""
+
+#: includes/admin.php:334
+msgid "Browsers only use HTTPS for this domain for five minutes. Good for a first test."
+msgstr ""
+
+#: includes/admin.php:337
+msgid "One year with subdomains"
+msgstr ""
+
+#: includes/admin.php:338
+msgid "Browsers only use HTTPS for this domain and all its subdomains for a year."
+msgstr ""
+
+#: includes/admin.php:339
+msgid "Subdomains without HTTPS can no longer be reached. In a network with subdomains, this also affects its other sites."
+msgstr ""
+
+#: includes/admin.php:342
+msgid "Two years with preload"
+msgstr ""
+
+#: includes/admin.php:343
+msgid "Two years with all subdomains, and ready for the preload list built into browsers."
+msgstr ""
+
+#: includes/admin.php:344
+msgid "Hard to undo: leaving the preload list can take months."
+msgstr ""
+
+#: includes/admin.php:351
+msgid "Which browser features a page may use."
+msgstr ""
+
+#: includes/admin.php:352
+msgid "Blocked features also stop working for the site itself, e.g. a store finder that asks for the location."
+msgstr ""
+
+#: includes/admin.php:355
+msgid "Block camera, microphone, location"
+msgstr ""
+
+#: includes/admin.php:356
+msgid "Neither the site nor embedded content may use the camera, the microphone or the location."
+msgstr ""
+
+#: includes/admin.php:359
+msgid "Block more"
+msgstr ""
+
+#: includes/admin.php:360
+msgid "Also blocks payments through the browser and USB devices."
+msgstr ""
+
+#: includes/admin.php:361
+msgid "Payment buttons such as Apple Pay or Google Pay can stop working."
+msgstr ""
+
+#: includes/admin.php:367
+msgid "Separates this site from other windows."
+msgstr ""
+
+#: includes/admin.php:370
+msgid "Keep own popups"
+msgstr ""
+
+#: includes/admin.php:371
+msgid "Separates the site from other windows, but keeps the windows it opens itself."
+msgstr ""
+
+#: includes/admin.php:374
+msgid "Full separation"
+msgstr ""
+
+#: includes/admin.php:375
+msgid "Separates the site from all windows of other websites."
+msgstr ""
+
+#: includes/admin.php:376
+msgid "Logins and payments in popups can stop working, e.g. sign-in with Google or PayPal."
+msgstr ""
+
+#: includes/admin.php:379
+msgid "No separation"
+msgstr ""
+
+#: includes/admin.php:380
+msgid "The browser default: windows of other websites can stay connected to the site."
+msgstr ""
+
+#: includes/admin.php:386
+msgid "Which websites may load responses of this site."
+msgstr ""
+
+#: includes/admin.php:390
+msgid "Same site"
+msgstr ""
+
+#: includes/admin.php:391
+msgid "Only pages of this domain and its subdomains may load the responses."
+msgstr ""
+
+#: includes/admin.php:395
+msgid "Only pages of exactly this domain may load the responses."
+msgstr ""
+
+#: includes/admin.php:398
+msgid "All websites"
+msgstr ""
+
+#: includes/admin.php:399
+msgid "All websites may load the responses."
+msgstr ""
+
+#: includes/admin.php:405
+msgid "Cross-domain rules for old plugins such as Flash."
+msgstr ""
+
+#: includes/admin.php:408
+msgid "None"
+msgstr ""
+
+#: includes/admin.php:409
+msgid "No cross-domain policy file counts."
+msgstr ""
+
+#: includes/admin.php:412
+msgid "Main file only"
+msgstr ""
+
+#: includes/admin.php:413
+msgid "Only the policy file in the root of the domain counts."
+msgstr ""
+
+#: includes/admin.php:416
+msgid "By content type"
+msgstr ""
+
+#: includes/admin.php:417
+msgid "Only policy files with the right content type count."
+msgstr ""
+
+#: includes/admin.php:420
+msgid "By file name"
+msgstr ""
+
+#: includes/admin.php:421
+msgid "Only policy files named crossdomain.xml count, for FTP."
+msgstr ""
+
+#: includes/admin.php:424
+#: includes/class-shawesome-sh-reports-table.php:175
+msgid "All"
+msgstr ""
+
+#: includes/admin.php:425
+msgid "All policy files count."
+msgstr ""
+
+#: includes/admin.php:426
+msgid "Not recommended: other websites could read data through a forgotten policy file."
+msgstr ""
+
+#: includes/admin.php:448
+msgid "Recommended"
+msgstr ""
+
+#: includes/admin.php:455
+msgid "Not sent"
+msgstr ""
+
+#: includes/admin.php:462
+msgid "Risky"
+msgstr ""
+
+#: includes/admin.php:468
+msgid "Custom"
+msgstr ""
+
+#. translators: %s: label and value of a header
+#: includes/admin.php:484
+#, php-format
+msgid "%s (recommended)"
+msgstr ""
+
+#: includes/admin.php:495
+msgid "Off by default, see note"
+msgstr ""
+
+#: includes/admin.php:531
+msgid "The server, a CDN or another plugin already sends this header, so this plugin does not. It cannot override it."
+msgstr ""
+
+#: includes/admin.php:532
+msgid "All sites of this network share the host, so this header is set in the network admin."
+msgstr ""
+
+#: includes/admin.php:537
+msgid "Sent more than once with different values. Browsers may ignore the header; keep only one."
+msgstr ""
+
+#: includes/admin.php:571
+msgid "All sites under the domain of the network share the host, so this value is used for each of them."
+msgstr ""
+
+#: includes/admin.php:581
+msgid "No minimum"
+msgstr ""
+
+#: includes/admin.php:582
+msgid "Each site chooses its own value, including no header."
+msgstr ""
+
+#. translators: %s: value set as minimum by the network
+#: includes/admin.php:622
+#, php-format
+msgid "Network minimum: %s. Weaker values are not available."
+msgstr ""
+
+#: includes/admin.php:629
+#: includes/admin.php:630
+msgid "Also for static files"
+msgstr ""
+
+#: includes/admin.php:635
+msgid "(server configuration; in a network, the main site decides for all sites)"
+msgstr ""
+
+#: includes/admin.php:636
+msgid "(server configuration for uploads, scripts and styles)"
+msgstr ""
+
+#. translators: %d: number of values
+#: includes/admin.php:650
+#, php-format
+msgid "Compare all %d values"
+msgstr ""
+
+#: includes/admin.php:653
+msgid "Hide comparison"
+msgstr ""
+
+#: includes/admin.php:679
+msgid "Strict-Transport-Security with includeSubDomains on the main site also applies to every site of this network with a subdomain. Sites without HTTPS can no longer be reached."
+msgstr ""
+
+#: includes/admin.php:690
+msgid "Overview"
+msgstr ""
+
+#: includes/admin.php:691
+#: includes/admin.php:1344
+#: includes/class-shawesome-sh-sites-table.php:42
+msgid "Headers"
+msgstr ""
+
+#: includes/admin.php:692
+#: includes/admin.php:1070
+#: includes/admin.php:1389
+#: includes/network.php:147
+msgid "Content Security Policy"
+msgstr ""
+
+#: includes/admin.php:695
+#: includes/network.php:150
+msgid "FAQ"
+msgstr ""
+
+#. translators: %s: version number of the plugin
+#: includes/admin.php:710
+#, php-format
+msgid "Version %s"
+msgstr ""
+
+#: includes/admin.php:713
+msgid "Applies to the frontend only. Admin, login and REST API stay as they are."
+msgstr ""
+
+#: includes/admin.php:782
+#: includes/admin.php:1008
+msgid "Missing"
+msgstr ""
+
+#: includes/admin.php:789
+msgid "Does not arrive"
+msgstr ""
+
+#: includes/admin.php:796
+msgid "Conflicting values"
+msgstr ""
+
+#: includes/admin.php:947
+msgid ".htaccess (Apache)"
+msgstr ""
+
+#: includes/admin.php:948
+msgid "Nginx"
+msgstr ""
+
+#: includes/admin.php:956
+msgid "Copy the configuration for static files"
+msgstr ""
+
+#: includes/admin.php:956
+msgid "Copy the configuration for pages"
+msgstr ""
+
+#: includes/admin.php:956
+msgid "Copied"
+msgstr ""
+
+#: includes/admin.php:956
+msgid "Copy failed"
+msgstr ""
+
+#: includes/admin.php:956
+msgid "Copy"
+msgstr ""
+
+#: includes/admin.php:1006
+#: includes/admin.php:1007
+msgid "This plugin"
+msgstr ""
+
+#: includes/admin.php:1009
+msgid "Network minimum"
+msgstr ""
+
+#: includes/admin.php:1015
+msgid "Header"
+msgstr ""
+
+#: includes/admin.php:1016
+msgid "Value"
+msgstr ""
+
+#: includes/admin.php:1017
+msgid "Source"
+msgstr ""
+
+#: includes/admin.php:1018
+msgid "Rating"
+msgstr ""
+
+#: includes/admin.php:1059
+msgid "Policy of this site"
+msgstr ""
+
+#: includes/admin.php:1063
+msgid "Policy of the network"
+msgstr ""
+
+#: includes/admin.php:1067
+msgid "Open violations"
+msgstr ""
+
+#: includes/admin.php:1068
+msgid "Violations in the last 7 days"
+msgstr ""
+
+#: includes/admin.php:1070
+msgid "Which content browsers may load on the pages."
+msgstr ""
+
+#: includes/admin.php:1084
+msgid "script-src contains 'unsafe-inline', so the policy only partly protects against cross-site scripting."
+msgstr ""
+
+#: includes/admin.php:1086
+msgid "Change the policy"
+msgstr ""
+
+#. translators: %d: number of headers
+#: includes/admin.php:1117
+#, php-format
+msgid "%d Recommended"
+msgstr ""
+
+#. translators: %d: number of headers
+#: includes/admin.php:1119
+#, php-format
+msgid "%d Custom"
+msgstr ""
+
+#. translators: %d: number of headers
+#: includes/admin.php:1121
+#, php-format
+msgid "%d Risky"
+msgstr ""
+
+#. translators: %d: number of headers
+#: includes/admin.php:1123
+#, php-format
+msgid "%d Missing"
+msgstr ""
+
+#. translators: 1: number of headers on recommended values, 2: number of all headers
+#: includes/admin.php:1132
+#, php-format
+msgid "%1$d of %2$d headers on recommended values"
+msgstr ""
+
+#. translators: %d: number of deprecated headers
+#: includes/admin.php:1152
+#, php-format
+msgid "%d Deprecated"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/admin.php:1167
+#, php-format
+msgid "Last checked: %s"
+msgstr ""
+
+#: includes/admin.php:1171
+#: includes/class-shawesome-sh-sites-table.php:210
+msgid "Check now"
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/admin.php:1184
+#, php-format
+msgid "Showing the result from %s."
+msgstr ""
+
+#: includes/admin.php:1194
+msgid "Page cache or server drops the plugin's headers"
+msgstr ""
+
+#: includes/admin.php:1195
+msgid "The plugin sends these headers, but visitors do not get them, e.g. because a page cache stores pages without them. Clear the cache, or add the headers to the server configuration:"
+msgstr ""
+
+#: includes/admin.php:1202
+msgid "Headers missing on static files"
+msgstr ""
+
+#: includes/admin.php:1203
+msgid "Uploads, scripts and styles are served by the web server without WordPress, so the plugin cannot add headers to them. Add this to the server configuration:"
+msgstr ""
+
+#: includes/admin.php:1212
+msgid "Headers for static files in the .htaccess"
+msgstr ""
+
+#: includes/admin.php:1212
+msgid "Headers for pages in the .htaccess"
+msgstr ""
+
+#. translators: %s: address of the front page
+#: includes/admin.php:1221
+#, php-format
+msgid "Delivered by WordPress, checked on %s"
+msgstr ""
+
+#: includes/admin.php:1224
+msgid "Change the headers"
+msgstr ""
+
+#. translators: %s: address of a file of the plugin
+#: includes/admin.php:1228
+#, php-format
+msgid "Served by the web server, checked on %s"
+msgstr ""
+
+#: includes/admin.php:1232
+msgid "Web server"
+msgstr ""
+
+#: includes/admin.php:1239
+msgid "Deprecated headers"
+msgstr ""
+
+#: includes/admin.php:1239
+msgid "Found on the site. The plugin never sends these."
+msgstr ""
+
+#: includes/admin.php:1249
+msgid "Deprecated"
+msgstr ""
+
+#: includes/admin.php:1273
+msgid "Choose a value per header. Headers the server already sends are shown read-only; the plugin only fills gaps."
+msgstr ""
+
+#: includes/admin.php:1296
+msgid "These headers can lock visitors out or break embedded content, so they start without a header. Turn them on one at a time and check the site afterwards."
+msgstr ""
+
+#: includes/admin.php:1299
+#: includes/network.php:225
+msgid "Reset to recommended"
+msgstr ""
+
+#: includes/admin.php:1306
+msgid "Headers change how browsers treat the site. A wrong value can break embedded content, page builders or logins, and some values, such as Strict-Transport-Security, cannot simply be undone."
+msgstr ""
+
+#: includes/admin.php:1307
+msgid "Read the description and warnings of each value and only save what you understand. After saving, the plugin checks the site again."
+msgstr ""
+
+#: includes/admin.php:1313
+msgid "Save these changes?"
+msgstr ""
+
+#: includes/admin.php:1315
+msgid "Browsers get the new headers with the next page they load."
+msgstr ""
+
+#: includes/admin.php:1339
+msgid "Check sites"
+msgstr ""
+
+#: includes/admin.php:1339
+msgid "Check now on the Overview tab"
+msgstr ""
+
+#: includes/admin.php:1345
+msgid "When a header does not look right"
+msgstr ""
+
+#: includes/admin.php:1349
+msgid "A header is shown as \"Set externally\". Why does the plugin not send it?"
+msgstr ""
+
+#: includes/admin.php:1350
+msgid "The check found the header in a response without the headers of the plugin, so the server, a CDN or another plugin sends it. A second copy could make browsers ignore the header, so the plugin leaves it to the other source. Change it there."
+msgstr ""
+
+#: includes/admin.php:1354
+msgid "My server sets a header with \"Header always set\", and the response has it twice."
+msgstr ""
+
+#: includes/admin.php:1355
+msgid "Apache's \"Header always set\" adds the header next to the one from WordPress instead of replacing it. Until the next check finds the header of the server, both arrive. Run the check; afterwards the plugin no longer sends it. \"Header set\" without \"always\" replaces the header from WordPress."
+msgstr ""
+
+#: includes/admin.php:1361
+msgid "The overview says the headers of the plugin do not arrive."
+msgstr ""
+
+#: includes/admin.php:1362
+msgid "The plugin sends them, but visitors get the page without them, usually from a page cache that stored the page earlier, or from a server that removes headers. Clear the page cache; if they still do not arrive, add the configuration shown on the Overview tab to the server."
+msgstr ""
+
+#: includes/admin.php:1367
+msgid "Why are headers missing on static files?"
+msgstr ""
+
+#: includes/admin.php:1368
+msgid "Images, scripts, styles and other files are delivered by the web server without WordPress, so no plugin can add headers to them. The Overview tab shows configuration for Apache and Nginx to copy."
+msgstr ""
+
+#: includes/admin.php:1374
+msgid "Minimums and shared hosts"
+msgstr ""
+
+#: includes/admin.php:1378
+msgid "How do network minimums work?"
+msgstr ""
+
+#: includes/admin.php:1379
+msgid "In the network admin, a minimum per header applies to all sites. Sites can choose stricter values, never weaker ones; weaker values are disabled. Headers set externally on a site are not affected."
+msgstr ""
+
+#: includes/admin.php:1383
+msgid "Why can a site not change Strict-Transport-Security?"
+msgstr ""
+
+#: includes/admin.php:1384
+msgid "The header applies to a whole host. In a network with subdirectories, the sites under the domain of the network share it, so the value is set in the network admin. Sites with an own domain can choose stricter values."
+msgstr ""
+
+#: includes/admin.php:1390
+msgid "Policy, suggestions and reports"
+msgstr ""
+
+#: includes/admin.php:1394
+msgid "How do I start with a Content Security Policy?"
+msgstr ""
+
+#: includes/admin.php:1395
+msgid "Choose \"Report only\". Browsers then report what the policy would block, but block nothing. After some days of normal visits, apply the suggestions the site needs and ignore the rest. Switch to \"Enforce\" when no open violations are left."
+msgstr ""
+
+#: includes/admin.php:1398
+msgid "Open the Content Security Policy"
+msgstr ""
+
+#: includes/admin.php:1403
+msgid "Why does the policy allow 'unsafe-inline'?"
+msgstr ""
+
+#: includes/admin.php:1404
+msgid "WordPress and many themes and plugins use inline scripts and styles. Without nonces, which the plugin does not use, a policy without 'unsafe-inline' blocks them. With it, the policy still limits where scripts and other content are loaded from, but protects against cross-site scripting only to a limited extent."
+msgstr ""
+
+#: includes/admin.php:1408
+msgid "I see no reports."
+msgstr ""
+
+#: includes/admin.php:1409
+msgid "Reports only arrive while a policy is active and a browser blocks, or would block, something. Some browsers send reports with a delay. Reports from browser extensions and for pages of other hosts are dropped."
+msgstr ""
+
+#: includes/admin.php:1412
+msgid "Open the reports"
+msgstr ""
+
+#: includes/admin.php:1417
+msgid "Can reports be fake?"
+msgstr ""
+
+#. translators: %s: maximum number of entries
+#: includes/admin.php:1420
+#, php-format
+msgid "Yes. Browsers send reports without signing in, so anyone can send a report with any origin. Apply only origins you recognize, such as the services the site embeds, and ignore the rest. Each site keeps at most %s entries; reports for new sources beyond that are dropped until old ones expire or are deleted."
+msgstr ""
+
+#: includes/admin.php:1426
+msgid "What do reports store?"
+msgstr ""
+
+#: includes/admin.php:1427
+msgid "The directive, the origin of the blocked content (for example https://example.com or inline), up to ten addresses of the own pages it occurred on, without query strings, and when it occurred, summarized with a counter, for 30 days after it last occurred (7 or 90 days on the tab Settings). No IP addresses. A text for the privacy policy is suggested under Settings > Privacy."
+msgstr ""
+
+#: includes/admin.php:1432
+msgid "Removal"
+msgstr ""
+
+#: includes/admin.php:1433
+msgid "Uninstall"
+msgstr ""
+
+#: includes/admin.php:1437
+msgid "What happens on uninstall?"
+msgstr ""
+
+#: includes/admin.php:1438
+msgid "All settings, policies, check results and reports are deleted, on every site of a network, unless \"Keep settings and reports when the plugin is deleted\" is on in the settings. The daily check is removed. The block of the plugin in the .htaccess is removed on deactivation; configuration added to the server by hand is not touched."
+msgstr ""
+
+#: includes/admin.php:1474
+msgid "Need more help?"
+msgstr ""
+
+#: includes/admin.php:1475
+msgid "Run the check first – it finds most problems with headers automatically."
+msgstr ""
+
+#: includes/admin.php:1490
+msgid "Security headers"
+msgstr ""
+
+#: includes/admin.php:1516
+msgid "Security headers are sent"
+msgstr ""
+
+#: includes/admin.php:1519
+msgid "Security"
+msgstr ""
+
+#: includes/admin.php:1522
+msgid "The HTTP security headers of the site arrive as set."
+msgstr ""
+
+#: includes/admin.php:1528
+msgid "Security headers have not been checked yet"
+msgstr ""
+
+#: includes/admin.php:1530
+msgid "Check which security headers the site sends."
+msgstr ""
+
+#: includes/admin.php:1532
+msgid "Some security headers are missing or do not arrive"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:85
+msgid "Open"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:89
+msgid "Allowed now"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:93
+msgid "Applied"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:97
+msgid "Ignored"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:132
+msgid "Blocked"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:134
+msgid "Count"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:135
+msgid "First seen"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:136
+msgid "Last seen"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:137
+msgid "Status"
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:252
+msgid "No open reports."
+msgstr ""
+
+#: includes/class-shawesome-sh-reports-table.php:252
+msgid "No reports."
+msgstr ""
+
+#. translators: 1: directive, 2: blocked source
+#: includes/class-shawesome-sh-reports-table.php:266
+#, php-format
+msgid "Select %1$s %2$s"
+msgstr ""
+
+#. translators: %d: number of further pages
+#: includes/class-shawesome-sh-reports-table.php:350
+#, php-format
+msgid "+ %d more page"
+msgid_plural "+ %d more pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-shawesome-sh-sites-table.php:44
+msgid "Warnings"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:45
+msgid "Last check"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:55
+msgid "Check selected"
+msgstr ""
+
+#. translators: %s: site name
+#: includes/class-shawesome-sh-sites-table.php:108
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:120
+msgid "Manage headers"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:121
+msgid "Visit"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:136
+msgid "set externally"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:137
+#: includes/class-shawesome-sh-sites-table.php:138
+msgid "sent by the plugin"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:139
+msgid "not sent"
+msgstr ""
+
+#: includes/class-shawesome-sh-sites-table.php:208
+msgid "Not checked yet"
+msgstr ""
+
+#. translators: %s: corrected source
+#: includes/csp.php:241
+#, php-format
+msgid "Missing \":\" after the scheme. Did you mean %s?"
+msgstr ""
+
+#. translators: %s: source in single quotes
+#: includes/csp.php:246
+#, php-format
+msgid "Keywords need single quotes: %s"
+msgstr ""
+
+#: includes/csp.php:261
+msgid "Not a valid source."
+msgstr ""
+
+#: includes/csp.php:272
+msgid "Injected inline code can run too."
+msgstr ""
+
+#: includes/csp.php:273
+msgid "Strings can run as code; this removes most protection against cross-site scripting."
+msgstr ""
+
+#: includes/csp.php:274
+msgid "Allows any host."
+msgstr ""
+
+#: includes/csp.php:379
+msgid "Only hosts and schemes can be suggested; keywords and * need a decision on each site."
+msgstr ""
+
+#: includes/htaccess.php:396
+msgid "Sorry, you are not allowed to change the .htaccess."
+msgstr ""
+
+#: includes/htaccess.php:452
+msgid "Remove from .htaccess"
+msgstr ""
+
+#: includes/htaccess.php:454
+msgid "Add to .htaccess"
+msgstr ""
+
+#: includes/htaccess.php:459
+msgid "Applies to all sites of the network. Removed again when the plugin is deactivated."
+msgstr ""
+
+#: includes/htaccess.php:460
+msgid "Removed again when the plugin is deactivated."
+msgstr ""
+
+#: includes/network.php:145
+msgid "Sites"
+msgstr ""
+
+#: includes/network.php:146
+msgid "Minimum headers"
+msgstr ""
+
+#: includes/network.php:204
+msgid "The selected value is the minimum for all sites in the network. Sites can choose stricter values, never weaker ones. Headers set externally on a site are not affected."
+msgstr ""
+
+#: includes/network.php:206
+msgid "Strict-Transport-Security applies to a whole host. Sites under the domain of the network share it, so the value here is used for them; sites with an own domain may choose stricter values."
+msgstr ""
+
+#: includes/network.php:221
+msgid "These headers can lock visitors out or break embedded content, so they start without a header. A minimum here turns them on for every site."
+msgstr ""
+
+#. translators: 1: header and value, 2: number of sites
+#: includes/network.php:252
+#, php-format
+msgid "%1$s is set externally on %2$d of the listed sites. The plugin does not send this header there and cannot override it."
+msgid_plural "%1$s is set externally on %2$d of the listed sites. The plugin does not send this header there and cannot override it."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/network.php:261
+msgid "Search sites"
+msgstr ""
+
+#. translators: %s: header names
+#: includes/network.php:345
+#, php-format
+msgid "Plugin headers do not arrive: %s"
+msgstr ""
+
+#. translators: %s: header names
+#: includes/network.php:347
+#, php-format
+msgid "Sent more than once with different values: %s"
+msgstr ""
+
+#. translators: %s: header names
+#: includes/network.php:349
+#, php-format
+msgid "Set externally below the network minimum: %s"
+msgstr ""
+
+#. translators: %s: header names
+#: includes/network.php:351
+#, php-format
+msgid "Missing on static files: %s"
+msgstr ""
+
+#. translators: %s: header names
+#: includes/network.php:366
+#, php-format
+msgid "Deprecated headers: %s"
+msgstr ""
+
+#: includes/settings.php:147
+msgid "When off, the site policy asks browsers for no reports, the site drops reports it still receives, and there are no suggestions from reports. Report-only then shows nothing, so use it only with an enforced policy. Stored reports are kept until they expire."
+msgstr ""
+
+#: includes/settings.php:149
+msgid "Reports of the network policy are still collected."
+msgstr ""
+
+#: includes/settings.php:158
+msgid "Violations of the Content Security Policy that browsers send to this site."
+msgstr ""
+
+#: includes/settings.php:161
+msgid "Collect reports of the site policy"
+msgstr ""
+
+#: includes/settings.php:164
+msgid "Keep reports for"
+msgstr ""
+
+#: includes/settings.php:165
+msgid "Reports are deleted this long after they last occurred, with the daily cleanup."
+msgstr ""
+
+#. translators: %d: number of days
+#: includes/settings.php:172
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/settings.php:204
+msgid "Unsaved changes"
+msgstr ""
+
+#: includes/settings.php:217
+msgid "Saved"
+msgstr ""
+
+#: includes/settings.php:217
+msgid "No changes"
+msgstr ""
+
+#: includes/settings.php:218
+msgid "Discard"
+msgstr ""
+
+#: includes/settings.php:219
+msgid "Save settings"
+msgstr ""
+
+#: includes/settings.php:231
+msgid "Checks all sites daily and after changes to the network."
+msgstr ""
+
+#: includes/settings.php:232
+msgid "Checks the site daily."
+msgstr ""
+
+#: includes/settings.php:237
+msgid "Checks and uninstall"
+msgstr ""
+
+#: includes/settings.php:239
+msgid "Applies to all sites of the network."
+msgstr ""
+
+#: includes/settings.php:244
+msgid "Automatic checks"
+msgstr ""
+
+#: includes/settings.php:244
+msgid "Turn off only if the server blocks requests of the site to itself. Without checks, the plugin does not notice headers the server adds later and may send them twice. Checks after saving and with Check now still run."
+msgstr ""
+
+#: includes/settings.php:245
+msgid "Keep settings and reports when the plugin is deleted"
+msgstr ""
+
+#: includes/settings.php:245
+msgid "When off, deleting the plugin removes its settings, policies and reports. The blocks in the .htaccess are removed on deactivation either way."
+msgstr ""
+
+#: includes/upgrade.php:121
+msgid "The database tables for Content Security Policy reports could not be created, so reports are not stored. The PHP error log has the reason from the database."
+msgstr ""

@@ -1,0 +1,28 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors and IDEs
+.vscode/
+.idea/
+
+# Dependencies (in case Composer or npm are added later)
+node_modules/
+vendor/
+
+# Local WordPress test environment
+/wordpress/
+/wp-content/
+*.sql
+
+# Logs
+*.log
+
+# Build artifacts (plugin ZIPs for upload)
+*.zip
+
+# Plans, todo lists and design files
+/project
+
+# Playwright MCP output (snapshots, screenshots)
+/.playwright-mcp/
