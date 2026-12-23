@@ -1250,7 +1250,7 @@ function shawesome_sh_render_reports( $blog_id ) {
 					<option value="<?php echo esc_attr( (string) $value ); ?>" <?php selected( $filter['days'], $value ); ?>><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<?php if ( is_multisite() ) : ?>
+			<?php if ( shawesome_sh_network_active() ) : ?>
 				<label for="shawesome-sh-filter-policy" class="screen-reader-text"><?php esc_html_e( 'Policy', 'shawesome-security-headers' ); ?></label>
 				<select id="shawesome-sh-filter-policy" name="policy">
 					<option value=""><?php esc_html_e( 'All policies', 'shawesome-security-headers' ); ?></option>

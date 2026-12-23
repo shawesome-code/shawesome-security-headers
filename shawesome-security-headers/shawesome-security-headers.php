@@ -12,7 +12,6 @@
  * License URI:         https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:         shawesome-security-headers
  * Domain Path:         /languages
- * Network:             true
  *
  * Copyright © shawesome.
  *
@@ -234,14 +233,36 @@ function shawesome_sh_static_keys() {
 }
 
 /**
- * Minimum values of the network, '' for no minimum. Empty on a single site.
+ * Whether the plugin is active for the whole network. The features of the
+ * network (minimums, network policy, suggestions, list of sites, one daily
+ * check for all sites) only apply then; activated on single sites of a
+ * network, each site works on its own, like a single site. Stored network
+ * values are kept and apply again after a network activation.
+ *
+ * @return bool
+ */
+function shawesome_sh_network_active() {
+	if ( ! is_multisite() ) {
+		return false;
+	}
+
+	if ( ! function_exists( 'is_plugin_active_for_network' ) ) {
+		require_once ABSPATH . 'wp-admin/includes/plugin.php';
+	}
+
+	return is_plugin_active_for_network( plugin_basename( __FILE__ ) );
+}
+
+/**
+ * Minimum values of the network, '' for no minimum. Empty on a single site
+ * and when the plugin is not active for the whole network.
  * For headers locked to the network (see shawesome_sh_locked_keys()) the
  * value applies as it is.
  *
  * @return array<string, string> Setting key => value.
  */
 function shawesome_sh_get_network_settings() {
-	$saved    = is_multisite() ? (array) get_site_option( SHAWESOME_SH_NETWORK_OPTION, array() ) : array();
+	$saved    = shawesome_sh_network_active() ? (array) get_site_option( SHAWESOME_SH_NETWORK_OPTION, array() ) : array();
 	$settings = array();
 
 	foreach ( shawesome_sh_headers() as $key => $header ) {
@@ -267,12 +288,14 @@ function shawesome_sh_shares_network_host() {
 /**
  * Keys of the headers the network sets for the current site: headers for the
  * whole host (Strict-Transport-Security) on a site that shares the host of
- * the network, i.e. in a subdirectory network without an own domain.
+ * the network, i.e. in a subdirectory network without an own domain. When
+ * the plugin is not active for the whole network, the main site sets them
+ * for the host instead and the other sites cannot.
  *
  * @return string[]
  */
 function shawesome_sh_locked_keys() {
-	if ( ! shawesome_sh_shares_network_host() ) {
+	if ( ! shawesome_sh_shares_network_host() || ( is_main_site() && ! shawesome_sh_network_active() ) ) {
 		return array();
 	}
 
@@ -385,14 +408,29 @@ function shawesome_sh_off_on_embed( $header ) {
 }
 
 /**
- * Remove the events of the check (in a network: on the main site, where they
- * are scheduled), the sites queued for it and the blocks of the plugin in the
- * .htaccess on deactivation.
+ * Remove the events of the check and the blocks of the plugin in the
+ * .htaccess on deactivation. Deactivated for the whole network (or on a
+ * single site): the events of the main site, where they are scheduled, the
+ * state of the runs over all sites and both blocks. Deactivated on one site
+ * of a network: only the events and the section of that site, and the block
+ * for static files when it is the main site, which writes it.
+ *
+ * @param bool $network_wide Whether the plugin is deactivated for the whole network.
  */
-function shawesome_sh_deactivate() {
+function shawesome_sh_deactivate( $network_wide ) {
 	wp_unschedule_hook( SHAWESOME_SH_PROBE_OPTION );
-	delete_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue' );
-	shawesome_sh_htaccess_remove_all();
+
+	if ( $network_wide || ! is_multisite() ) {
+		delete_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue' );
+		delete_site_option( SHAWESOME_SH_PROBE_OPTION . '_offset' );
+		shawesome_sh_htaccess_remove_all();
+		return;
+	}
+
+	shawesome_sh_htaccess_drop_site( get_site() );
+	if ( is_main_site() ) {
+		shawesome_sh_htaccess_put( 'static', array() );
+	}
 }
 register_deactivation_hook( __FILE__, 'shawesome_sh_deactivate' );
 
@@ -407,7 +445,7 @@ if ( is_admin() ) {
 	require_once __DIR__ . '/includes/admin.php';
 	require_once __DIR__ . '/includes/admin-csp.php';
 
-	if ( is_multisite() ) {
+	if ( shawesome_sh_network_active() ) {
 		require_once __DIR__ . '/includes/network.php';
 	}
 }

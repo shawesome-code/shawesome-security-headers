@@ -299,23 +299,31 @@ function shawesome_sh_evaluate( $probe, $effective ) {
 }
 
 /**
- * Schedule the daily check, once for the whole installation (on the main
- * site in a network). The first run is due after an hour, not right away: it
- * requests the site itself, which must not hold up the requests that follow
- * the activation on servers with a single worker. Until a check finds a
- * header set with Apache's "Header always set", the plugin sends it a second
- * time; "Check now" checks at once.
+ * Schedule the daily check: on the main site for all sites when the plugin is
+ * active for the whole network, otherwise on each site for itself. A site
+ * that no longer checks itself, after a network activation, drops its event.
+ * The first run is due after an hour, not right away: it requests the site
+ * itself, which must not hold up the requests that follow the activation on
+ * servers with a single worker. Until a check finds a header set with
+ * Apache's "Header always set", the plugin sends it a second time; "Check
+ * now" checks at once.
  */
 function shawesome_sh_schedule() {
-	if ( is_main_site() && ! wp_next_scheduled( SHAWESOME_SH_PROBE_OPTION ) ) {
+	$own  = is_main_site() || ! shawesome_sh_network_active();
+	$next = wp_next_scheduled( SHAWESOME_SH_PROBE_OPTION );
+
+	if ( $own && ! $next ) {
 		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', SHAWESOME_SH_PROBE_OPTION );
+	} elseif ( ! $own && $next ) {
+		wp_unschedule_hook( SHAWESOME_SH_PROBE_OPTION );
 	}
 }
 add_action( 'init', 'shawesome_sh_schedule' );
 
 /**
- * The daily check. In a network it handles SHAWESOME_SH_CRON_BATCH sites per
- * run and schedules the next run until all sites are done. With the
+ * The daily check. Active for the whole network, it runs on the main site,
+ * handles SHAWESOME_SH_CRON_BATCH sites per run and schedules the next run
+ * until all sites are done; otherwise each site checks itself. With the
  * automatic checks off it checks nothing; the cron stays scheduled for the
  * cleanup of the reports. Runs with the argument "queue" check the sites
  * queued by an admin instead (see shawesome_sh_queue_probes()).
@@ -333,8 +341,13 @@ function shawesome_sh_cron( $run = '' ) {
 		return;
 	}
 
-	if ( ! is_multisite() ) {
+	if ( ! shawesome_sh_network_active() ) {
 		shawesome_sh_run_probe();
+		return;
+	}
+
+	// An event a site scheduled before the network activation.
+	if ( ! is_main_site() ) {
 		return;
 	}
 

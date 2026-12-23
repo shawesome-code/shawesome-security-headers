@@ -4,7 +4,9 @@
  * and how long they are kept; for the installation whether the sites are
  * checked automatically and whether uninstalling keeps the data. On a single
  * site all of them are on the tab "Settings"; in a network the settings of
- * the installation are on the tab "Settings" of the network admin.
+ * the installation are on the tab "Settings" of the network admin, or, when
+ * the plugin is active on single sites only, on the tab "Settings" of those
+ * sites for users who manage the network (see shawesome_sh_install_on_site()).
  *
  * @package Shawesome_Security_Headers
  */
@@ -79,7 +81,7 @@ function shawesome_sh_save_preferences() {
 		)
 	);
 
-	if ( ! is_multisite() ) {
+	if ( shawesome_sh_install_on_site() ) {
 		shawesome_sh_store_install();
 	}
 
@@ -123,6 +125,18 @@ function shawesome_sh_save_install() {
 add_action( 'admin_post_shawesome_sh_save_install', 'shawesome_sh_save_install' );
 
 /**
+ * Whether the tab "Settings" of the current site shows the settings of the
+ * installation to the current user: on a single site, and in a network where
+ * the plugin is not active for the whole network (so there is no network
+ * admin page) to users who manage the network.
+ *
+ * @return bool
+ */
+function shawesome_sh_install_on_site() {
+	return ! shawesome_sh_network_active() && current_user_can( is_multisite() ? 'manage_network_options' : 'manage_options' );
+}
+
+/**
  * Store the posted settings of the installation. The caller checks the
  * capability and the nonce.
  */
@@ -139,13 +153,13 @@ function shawesome_sh_store_install() {
 }
 
 /**
- * Render the tab "Settings" of a site: a card for the reports and, on a
- * single site, a card for the installation.
+ * Render the tab "Settings" of a site: a card for the reports and, where
+ * shawesome_sh_install_on_site() allows it, a card for the installation.
  */
 function shawesome_sh_render_preferences() {
 	$preferences = shawesome_sh_get_preferences();
 	$description = __( 'When off, the site policy asks browsers for no reports, the site drops reports it still receives, and there are no suggestions from reports. Report-only then shows nothing, so use it only with an enforced policy. Stored reports are kept until they expire.', 'shawesome-security-headers' );
-	if ( is_multisite() ) {
+	if ( shawesome_sh_network_active() ) {
 		$description .= ' ' . __( 'Reports of the network policy are still collected.', 'shawesome-security-headers' );
 	}
 
@@ -177,7 +191,7 @@ function shawesome_sh_render_preferences() {
 		</div>
 	</section>
 	<?php
-	if ( ! is_multisite() ) {
+	if ( shawesome_sh_install_on_site() ) {
 		shawesome_sh_render_install_card();
 	}
 
@@ -227,7 +241,7 @@ function shawesome_sh_render_settings_end() {
  */
 function shawesome_sh_render_install_card() {
 	$install = shawesome_sh_get_install();
-	$check   = is_multisite()
+	$check   = shawesome_sh_network_active()
 		? __( 'Checks all sites daily and after changes to the network.', 'shawesome-security-headers' )
 		: __( 'Checks the site daily.', 'shawesome-security-headers' );
 	?>

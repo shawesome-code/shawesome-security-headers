@@ -383,12 +383,13 @@ function shawesome_sh_csp_suggestion_error( $source ) {
 
 /**
  * Sources the network suggests to its sites, by directive of the site
- * policy. Empty on a single site.
+ * policy. Empty on a single site and when the plugin is not active for the
+ * whole network.
  *
  * @return array<string, string> Directive => sources.
  */
 function shawesome_sh_get_csp_suggestions() {
-	$saved       = is_multisite() ? (array) get_site_option( SHAWESOME_SH_CSP_SUGGESTIONS_OPTION, array() ) : array();
+	$saved       = shawesome_sh_network_active() ? (array) get_site_option( SHAWESOME_SH_CSP_SUGGESTIONS_OPTION, array() ) : array();
 	$suggestions = array();
 
 	foreach ( array_keys( shawesome_sh_csp_directives() ) as $directive ) {
@@ -502,12 +503,13 @@ function shawesome_sh_get_csp_sent() {
 
 /**
  * Policy of the network, with the default for each missing or invalid value.
- * Off on a single site.
+ * Off on a single site and when the plugin is not active for the whole
+ * network.
  *
  * @return array{mode: string, directives: array<string, string>}
  */
 function shawesome_sh_get_csp_network() {
-	$saved      = is_multisite() ? (array) get_site_option( SHAWESOME_SH_CSP_NETWORK_OPTION, array() ) : array();
+	$saved      = shawesome_sh_network_active() ? (array) get_site_option( SHAWESOME_SH_CSP_NETWORK_OPTION, array() ) : array();
 	$directives = isset( $saved['directives'] ) ? (array) $saved['directives'] : array();
 	$csp        = array(
 		'mode'       => isset( $saved['mode'] ) && in_array( $saved['mode'], shawesome_sh_csp_modes(), true ) ? $saved['mode'] : '',

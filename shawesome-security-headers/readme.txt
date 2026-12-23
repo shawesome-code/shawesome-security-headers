@@ -7,7 +7,6 @@ Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Network: true
 
 Reads the HTTP security headers a site already sends, adds missing ones, sets network minimums and collects Content Security Policy reports.
 
@@ -39,7 +38,9 @@ A new policy allows the site's own sources and, as WordPress, themes and plugins
 
 = Networks =
 
-In a network, the network admin sets a minimum per header for all sites; sites can only choose stricter values. The network admin can add a policy with hardening directives that sites cannot weaken, and recommend sources that sites can take over. A list of all sites shows the headers, warnings and the last check of each site.
+Activated for the whole network, the network admin sets a minimum per header for all sites; sites can only choose stricter values. The network admin can add a policy with hardening directives that sites cannot weaken, and recommend sources that sites can take over. A list of all sites shows the headers, warnings and the last check of each site.
+
+Activated on single sites of a network, each of these sites works on its own, without network minimums and network policy.
 
 = Notes =
 
@@ -51,7 +52,7 @@ In a network, the network admin sets a minimum per header for all sites; sites c
 == Installation ==
 
 1. Upload the folder `shawesome-security-headers` to `/wp-content/plugins/`, or install the plugin under *Plugins → Add New*.
-2. Activate the plugin, in a multisite network for the whole network.
+2. Activate the plugin. In a multisite network, activate it for the whole network to use network minimums and the network policy, or on single sites.
 3. The defaults apply right away, also on new sites. Change them per site under *shawesome → Security Headers*.
 
 == Frequently Asked Questions ==

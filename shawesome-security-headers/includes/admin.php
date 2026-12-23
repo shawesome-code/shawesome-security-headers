@@ -508,7 +508,8 @@ function shawesome_sh_render_opt_in_note( $text ) {
 
 /**
  * Render the read-only row of a header the site cannot change: set
- * externally, or set by the network.
+ * externally, or set by the network (by the main site when the plugin is not
+ * active for the whole network, see shawesome_sh_locked_keys()).
  *
  * @param string                                                              $key    Setting key.
  * @param array{status: string, value: string, conflict: bool, network: bool} $result Evaluation of the header.
@@ -516,12 +517,13 @@ function shawesome_sh_render_opt_in_note( $text ) {
 function shawesome_sh_render_readonly_row( $key, $result ) {
 	$header   = shawesome_sh_headers()[ $key ];
 	$external = 'external' === $result['status'];
+	$network  = shawesome_sh_network_active();
 	?>
 	<div class="shawesome-sh-row">
 		<div class="shawesome-sh-about">
 			<span><code><?php echo esc_html( $header['header'] ); ?></code><?php shawesome_sh_render_opt_in_mark( $key ); ?></span>
 			<span class="shawesome-sh-short"><?php echo esc_html( shawesome_sh_header_texts()[ $key ]['short'] ); ?></span>
-			<span class="shawesome-sh-status is-off"><?php echo esc_html( $external ? __( 'Set externally', 'shawesome-security-headers' ) : __( 'Set by the network', 'shawesome-security-headers' ) ); ?></span>
+			<span class="shawesome-sh-status is-off"><?php echo esc_html( $external ? __( 'Set externally', 'shawesome-security-headers' ) : ( $network ? __( 'Set by the network', 'shawesome-security-headers' ) : __( 'Set by the main site', 'shawesome-security-headers' ) ) ); ?></span>
 		</div>
 		<div class="shawesome-sh-control">
 			<code><?php echo esc_html( $header['header'] . ': ' . ( '' === $result['value'] ? '—' : $result['value'] ) ); ?></code>
@@ -530,7 +532,9 @@ function shawesome_sh_render_readonly_row( $key, $result ) {
 				echo esc_html(
 					$external
 						? __( 'The server, a CDN or another plugin already sends this header, so this plugin does not. It cannot override it.', 'shawesome-security-headers' )
-						: __( 'All sites of this network share the host, so this header is set in the network admin.', 'shawesome-security-headers' )
+						: ( $network
+							? __( 'All sites of this network share the host, so this header is set in the network admin.', 'shawesome-security-headers' )
+							: __( 'All sites of this network share the host, so this header is set on the main site.', 'shawesome-security-headers' ) )
 				);
 				?>
 			</p>
@@ -669,15 +673,41 @@ function shawesome_sh_render_row( $key, $current, $minimum = '', $network = fals
 }
 
 /**
- * Render a warning when the main site of a subdomain network sends
- * Strict-Transport-Security with includeSubDomains: browsers then apply it to
- * every site of the network.
+ * Render a warning when Strict-Transport-Security of the main site applies to
+ * other sites of the network: with includeSubDomains in a subdomain network,
+ * and with any value in a subdirectory network where the main site sets it
+ * for the shared host (the plugin is not active for the whole network, see
+ * shawesome_sh_locked_keys()).
  *
  * @param string $value Value of Strict-Transport-Security on the main site.
  */
 function shawesome_sh_render_subdomains_warning( $value ) {
-	if ( is_multisite() && is_subdomain_install() && is_main_site() && false !== stripos( $value, 'includeSubDomains' ) ) {
+	if ( ! is_multisite() || ! is_main_site() || '' === $value ) {
+		return;
+	}
+
+	if ( is_subdomain_install() && false !== stripos( $value, 'includeSubDomains' ) ) {
 		printf( '<div class="notice notice-warning inline"><p>%s</p></div>', esc_html__( 'Strict-Transport-Security with includeSubDomains on the main site also applies to every site of this network with a subdomain. Sites without HTTPS can no longer be reached.', 'shawesome-security-headers' ) );
+	} elseif ( shawesome_sh_shares_network_host() && ! shawesome_sh_network_active() ) {
+		printf( '<div class="notice notice-warning inline"><p>%s</p></div>', esc_html__( 'All sites under the domain of the network share the host of the main site, so its Strict-Transport-Security applies to all of them. Sites without HTTPS can no longer be reached.', 'shawesome-security-headers' ) );
+	}
+}
+
+/**
+ * Render a notice for users who manage the network when the network stored
+ * minimums or a network policy that do not apply, as the plugin is not
+ * active for the whole network (see shawesome_sh_network_active()).
+ */
+function shawesome_sh_render_network_off_notice() {
+	if ( ! is_multisite() || shawesome_sh_network_active() || ! current_user_can( 'manage_network_options' ) ) {
+		return;
+	}
+
+	$minimums = array_filter( (array) get_site_option( SHAWESOME_SH_NETWORK_OPTION, array() ) );
+	$policy   = (array) get_site_option( SHAWESOME_SH_CSP_NETWORK_OPTION, array() );
+
+	if ( $minimums || ! empty( $policy['mode'] ) ) {
+		printf( '<div class="notice notice-warning"><p>%s</p></div>', esc_html__( 'The network minimums and the network policy saved before do not apply, as the plugin is not active for the whole network. Activate it for the whole network to use them again.', 'shawesome-security-headers' ) );
 	}
 }
 
@@ -750,6 +780,7 @@ function shawesome_sh_render_page() {
 
 		<?php
 		shawesome_sh_render_notice();
+		shawesome_sh_render_network_off_notice();
 
 		if ( 'headers' === $tab ) {
 			shawesome_sh_render_headers();
@@ -1060,7 +1091,7 @@ function shawesome_sh_render_csp_summary() {
 		__( 'Policy of this site', 'shawesome-security-headers' ) => $modes[ $csp['mode'] ]['label'],
 	);
 
-	if ( is_multisite() ) {
+	if ( shawesome_sh_network_active() ) {
 		$rows[ __( 'Policy of the network', 'shawesome-security-headers' ) ] = $modes[ shawesome_sh_get_csp_network()['mode'] ]['label'];
 	}
 
@@ -1442,7 +1473,7 @@ function shawesome_sh_render_faq() {
 		),
 	);
 
-	if ( ! is_multisite() ) {
+	if ( ! shawesome_sh_network_active() ) {
 		unset( $groups[1] );
 	}
 	?>

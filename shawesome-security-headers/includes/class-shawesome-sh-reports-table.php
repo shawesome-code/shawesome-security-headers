@@ -123,7 +123,7 @@ class Shawesome_SH_Reports_Table extends WP_List_Table {
 		if ( 0 === $this->blog_id ) {
 			$columns['site'] = __( 'Site', 'shawesome-security-headers' );
 		}
-		if ( is_multisite() ) {
+		if ( shawesome_sh_network_active() ) {
 			$columns['policy'] = __( 'Policy', 'shawesome-security-headers' );
 		}
 

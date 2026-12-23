@@ -173,7 +173,8 @@ function shawesome_sh_htaccess_set_section( $host, $lines ) {
 }
 
 /**
- * Remove the section of a site that is deleted, or whose address changed.
+ * Remove the section of a site that is deleted, whose address changed, or
+ * that deactivates the plugin.
  *
  * @param WP_Site      $site     The site, or its new state.
  * @param WP_Site|null $previous The previous state, on an update.
