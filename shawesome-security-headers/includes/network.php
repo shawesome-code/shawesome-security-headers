@@ -69,22 +69,32 @@ function shawesome_sh_load_network_page() {
 		wp_die( esc_html__( 'Sorry, you are not allowed to manage options for this network.', 'shawesome-security-headers' ), '', array( 'response' => 403 ) );
 	}
 
-	$ids = isset( $_REQUEST['sites'] ) ? array_map( 'absint', (array) wp_unslash( $_REQUEST['sites'] ) ) : array();
-	foreach ( $ids as $site_id ) {
-		if ( ! get_site( $site_id ) ) {
-			continue;
-		}
+	$ids     = isset( $_REQUEST['sites'] ) ? array_map( 'absint', (array) wp_unslash( $_REQUEST['sites'] ) ) : array();
+	$ids     = array_values(
+		array_filter(
+			$ids,
+			function ( $site_id ) {
+				return null !== get_site( $site_id );
+			}
+		)
+	);
+	$updated = 'checked';
 
-		switch_to_blog( $site_id );
+	// One site is checked at once, several by the cron.
+	if ( 1 === count( $ids ) ) {
+		switch_to_blog( $ids[0] );
 		shawesome_sh_run_probe();
 		restore_current_blog();
+	} elseif ( $ids ) {
+		shawesome_sh_queue_probes( $ids );
+		$updated = 'scheduled';
 	}
 
 	wp_safe_redirect(
 		shawesome_sh_network_page_url(
 			array(
 				'tab'     => 'sites',
-				'updated' => 'checked',
+				'updated' => $updated,
 			)
 		)
 	);

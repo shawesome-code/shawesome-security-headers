@@ -205,7 +205,8 @@ function shawesome_sh_csp_remove_source( $directives, $directive, $source ) {
  * Whether a source is valid in a directive: a keyword, a hash, a scheme or a
  * host source. Separators, quotes in the wrong place, whitespace and control
  * characters are never valid, so a source can never break out of its
- * directive or header.
+ * directive or header. Nor is "$": Apache expands ${NAME} in the .htaccess
+ * and Nginx expands $name in header values, and neither can escape it.
  *
  * @param string $directive Directive name.
  * @param string $source    Source.
@@ -224,7 +225,7 @@ function shawesome_sh_csp_valid_source( $directive, $source ) {
 	return in_array( strtolower( $source ), $keywords, true )
 		|| ( ! $frame && 1 === preg_match( '~^\'(?:sha256|sha384|sha512)-[a-z0-9+/_=-]+\'$~i', $source ) )
 		|| 1 === preg_match( '~^[a-z][a-z0-9+.-]*:$~i', $source )
-		|| 1 === preg_match( '~^(?:[a-z][a-z0-9+.-]*://)?(?:\*|(?:\*\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*)(?::(?:[0-9]{1,5}|\*))?(?:/[^\x00-\x20\x7f;,\'"]*)?$~i', $source );
+		|| 1 === preg_match( '~^(?:[a-z][a-z0-9+.-]*://)?(?:\*|(?:\*\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*)(?::(?:[0-9]{1,5}|\*))?(?:/[^\x00-\x20\x7f;,\'"$]*)?$~i', $source );
 }
 
 /**

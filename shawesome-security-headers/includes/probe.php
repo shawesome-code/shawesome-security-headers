@@ -123,7 +123,7 @@ function shawesome_sh_probe_target( $url, $previous ) {
 	$host = wp_parse_url( $url, PHP_URL_HOST );
 
 	for ( $hops = 0; $hops < 3; $hops++ ) {
-		$response = wp_remote_get(
+		$response = wp_safe_remote_get(
 			$url,
 			array(
 				'timeout'     => 5,
@@ -300,13 +300,15 @@ function shawesome_sh_evaluate( $probe, $effective ) {
 
 /**
  * Schedule the daily check, once for the whole installation (on the main
- * site in a network). The first run is due right away: until a check finds a
+ * site in a network). The first run is due after an hour, not right away: it
+ * requests the site itself, which must not hold up the requests that follow
+ * the activation on servers with a single worker. Until a check finds a
  * header set with Apache's "Header always set", the plugin sends it a second
- * time.
+ * time; "Check now" checks at once.
  */
 function shawesome_sh_schedule() {
 	if ( is_main_site() && ! wp_next_scheduled( SHAWESOME_SH_PROBE_OPTION ) ) {
-		wp_schedule_event( time(), 'daily', SHAWESOME_SH_PROBE_OPTION );
+		wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', SHAWESOME_SH_PROBE_OPTION );
 	}
 }
 add_action( 'init', 'shawesome_sh_schedule' );
@@ -315,9 +317,17 @@ add_action( 'init', 'shawesome_sh_schedule' );
  * The daily check. In a network it handles SHAWESOME_SH_CRON_BATCH sites per
  * run and schedules the next run until all sites are done. With the
  * automatic checks off it checks nothing; the cron stays scheduled for the
- * cleanup of the reports.
+ * cleanup of the reports. Runs with the argument "queue" check the sites
+ * queued by an admin instead (see shawesome_sh_queue_probes()).
+ *
+ * @param string $run "queue" for queued sites, '' for the check of all sites.
  */
-function shawesome_sh_cron() {
+function shawesome_sh_cron( $run = '' ) {
+	if ( 'queue' === $run ) {
+		shawesome_sh_cron_queue();
+		return;
+	}
+
 	if ( ! shawesome_sh_get_install()['check'] ) {
 		delete_site_option( SHAWESOME_SH_PROBE_OPTION . '_offset' );
 		return;
@@ -356,3 +366,42 @@ function shawesome_sh_cron() {
 	wp_schedule_single_event( time() + MINUTE_IN_SECONDS, SHAWESOME_SH_PROBE_OPTION );
 }
 add_action( SHAWESOME_SH_PROBE_OPTION, 'shawesome_sh_cron' );
+
+/**
+ * Queue sites of the network for a check by the cron, SHAWESOME_SH_CRON_BATCH
+ * per run, so a check of many sites does not run in one request. The runs
+ * have their own event (argument "queue"), apart from the daily check.
+ *
+ * @param int[] $site_ids Site IDs.
+ */
+function shawesome_sh_queue_probes( $site_ids ) {
+	$queue = (array) get_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue', array() );
+
+	update_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue', array_values( array_unique( array_map( 'intval', array_merge( $queue, $site_ids ) ) ) ) );
+	wp_schedule_single_event( time(), SHAWESOME_SH_PROBE_OPTION, array( 'queue' ) );
+}
+
+/**
+ * Check the next SHAWESOME_SH_CRON_BATCH queued sites, also with the
+ * automatic checks off, as an admin asked for them. The next run follows a
+ * minute later while sites are queued.
+ */
+function shawesome_sh_cron_queue() {
+	$queue = array_map( 'intval', (array) get_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue', array() ) );
+
+	foreach ( array_splice( $queue, 0, SHAWESOME_SH_CRON_BATCH ) as $site_id ) {
+		if ( get_site( $site_id ) ) {
+			switch_to_blog( $site_id );
+			shawesome_sh_run_probe();
+			restore_current_blog();
+		}
+	}
+
+	if ( ! $queue ) {
+		delete_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue' );
+		return;
+	}
+
+	update_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue', $queue );
+	wp_schedule_single_event( time() + MINUTE_IN_SECONDS, SHAWESOME_SH_PROBE_OPTION, array( 'queue' ) );
+}

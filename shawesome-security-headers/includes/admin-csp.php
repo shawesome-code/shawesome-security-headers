@@ -296,6 +296,10 @@ function shawesome_sh_render_csp_output( $csp ) {
  * without sources is left out. A remove button posts "directive source"; the
  * "Add directive" row posts new_directive and new_sources.
  *
+ * Sources are only stripped of tags, not passed through sanitize_text_field(),
+ * which would remove percent-encoded octets such as %20 from paths; the
+ * validation of each source is the boundary.
+ *
  * @param string                $field      Name of the lists of sources.
  * @param array<string, string> $directives Current directives => sources.
  * @param callable              $valid      Whether a source is valid: fn( string $directive, string $source ): bool.
@@ -305,7 +309,7 @@ function shawesome_sh_render_csp_output( $csp ) {
 function shawesome_sh_csp_parse_post( $field, $directives, $valid, $error ) {
 	// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked by the callers.
 	$shown   = isset( $_POST['shown'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['shown'] ) ) : array();
-	$remove  = isset( $_POST['remove'] ) ? explode( ' ', sanitize_text_field( wp_unslash( $_POST['remove'] ) ), 2 ) : array();
+	$remove  = isset( $_POST['remove'] ) ? explode( ' ', wp_strip_all_tags( wp_unslash( $_POST['remove'] ) ), 2 ) : array();
 	$new     = isset( $_POST['new_directive'] ) ? sanitize_key( wp_unslash( $_POST['new_directive'] ) ) : '';
 	$invalid = array();
 
@@ -313,10 +317,10 @@ function shawesome_sh_csp_parse_post( $field, $directives, $valid, $error ) {
 		$posted = array();
 
 		if ( in_array( $directive, $shown, true ) ) {
-			$posted = isset( $_POST[ $field ][ $directive ] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST[ $field ][ $directive ] ) ) : array();
-			$added  = isset( $_POST['add'][ $directive ] ) ? sanitize_text_field( wp_unslash( $_POST['add'][ $directive ] ) ) : '';
+			$posted = isset( $_POST[ $field ][ $directive ] ) ? array_map( 'wp_strip_all_tags', (array) wp_unslash( $_POST[ $field ][ $directive ] ) ) : array();
+			$added  = isset( $_POST['add'][ $directive ] ) ? wp_strip_all_tags( wp_unslash( $_POST['add'][ $directive ] ) ) : '';
 		} elseif ( $new === $directive ) {
-			$added = isset( $_POST['new_sources'] ) ? sanitize_text_field( wp_unslash( $_POST['new_sources'] ) ) : '';
+			$added = isset( $_POST['new_sources'] ) ? wp_strip_all_tags( wp_unslash( $_POST['new_sources'] ) ) : '';
 		} else {
 			continue;
 		}
@@ -362,7 +366,7 @@ function shawesome_sh_csp_posted_suggestions( $name ) {
 	$pairs       = array();
 
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked by the callers.
-	$values = isset( $_POST[ $name ] ) ? array_map( 'sanitize_text_field', (array) wp_unslash( $_POST[ $name ] ) ) : array();
+	$values = isset( $_POST[ $name ] ) ? array_map( 'wp_strip_all_tags', (array) wp_unslash( $_POST[ $name ] ) ) : array();
 
 	foreach ( $values as $value ) {
 		$pair = explode( ' ', $value, 2 );

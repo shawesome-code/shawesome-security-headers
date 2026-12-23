@@ -29,11 +29,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * needs a migration in includes/upgrade.php.
  *
  * - Options of a site: shawesome_sh_settings, shawesome_sh_csp,
- *   shawesome_sh_probe, shawesome_sh_reports_seen, shawesome_sh_mailed,
+ *   shawesome_sh_probe, shawesome_sh_reports_seen,
  *   shawesome_sh_schema, shawesome_sh_preferences.
  * - Network options: shawesome_sh_network, shawesome_sh_csp_network,
  *   shawesome_sh_csp_suggestions,
- *   shawesome_sh_probe_offset, shawesome_sh_reports_seen,
+ *   shawesome_sh_probe_offset, shawesome_sh_probe_queue, shawesome_sh_reports_seen,
  *   shawesome_sh_db_version, shawesome_sh_install (on a single site an
  *   option of the site).
  * - Tables: {base_prefix}shawesome_sh_reports, {base_prefix}shawesome_sh_report_days.
@@ -50,7 +50,8 @@ define( 'SHAWESOME_SH_VERSION', '1.0.0' );
 define( 'SHAWESOME_SH_OPTION', 'shawesome_sh_settings' );
 define( 'SHAWESOME_SH_NETWORK_OPTION', 'shawesome_sh_network' );
 // Result of the last check of a site. Also names the cron hook, the token
-// transient (_token) and the network option of the cron batches (_offset).
+// transient (_token) and the network options of the cron batches (_offset)
+// and of the sites queued for a check (_queue).
 define( 'SHAWESOME_SH_PROBE_OPTION', 'shawesome_sh_probe' );
 
 /**
@@ -384,11 +385,13 @@ function shawesome_sh_off_on_embed( $header ) {
 }
 
 /**
- * Remove the daily check (in a network: on the main site, where it is
- * scheduled) and the blocks of the plugin in the .htaccess on deactivation.
+ * Remove the events of the check (in a network: on the main site, where they
+ * are scheduled), the sites queued for it and the blocks of the plugin in the
+ * .htaccess on deactivation.
  */
 function shawesome_sh_deactivate() {
-	wp_clear_scheduled_hook( SHAWESOME_SH_PROBE_OPTION );
+	wp_unschedule_hook( SHAWESOME_SH_PROBE_OPTION );
+	delete_site_option( SHAWESOME_SH_PROBE_OPTION . '_queue' );
 	shawesome_sh_htaccess_remove_all();
 }
 register_deactivation_hook( __FILE__, 'shawesome_sh_deactivate' );

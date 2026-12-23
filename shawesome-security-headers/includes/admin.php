@@ -103,8 +103,8 @@ function shawesome_sh_row_meta( $meta, $file, $data ) {
 	}
 
 	$url    = 'https://wordpress.org/plugins/' . $data['slug'] . '/';
-	$meta[] = '<a href="' . esc_url( $url ) . '" target="_blank">' . esc_html__( 'WordPress.org Plugin Page &#187;', 'shawesome-security-headers' ) . '</a>';
-	$meta[] = '<a href="' . esc_url( $url . '#reviews' ) . '" target="_blank">' . esc_html__( 'Reviews', 'shawesome-security-headers' ) . '</a>';
+	$meta[] = '<a href="' . esc_url( $url ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'WordPress.org Plugin Page &#187;', 'shawesome-security-headers' ) . '</a>';
+	$meta[] = '<a href="' . esc_url( $url . '#reviews' ) . '" target="_blank" rel="noopener noreferrer">' . esc_html__( 'Reviews', 'shawesome-security-headers' ) . '</a>';
 
 	return $meta;
 }
@@ -178,6 +178,7 @@ function shawesome_sh_render_notice() {
 	$texts = array(
 		'settings'          => __( 'Settings saved.', 'shawesome-security-headers' ),
 		'checked'           => __( 'Check finished.', 'shawesome-security-headers' ),
+		'scheduled'         => __( 'The check of the selected sites has started. The results appear in the list within a few minutes.', 'shawesome-security-headers' ),
 		'cleared'           => __( 'Reports deleted.', 'shawesome-security-headers' ),
 		'reports'           => __( 'Reports updated.', 'shawesome-security-headers' ),
 		'htaccess'          => __( 'The .htaccess was updated.', 'shawesome-security-headers' ),
@@ -835,7 +836,7 @@ function shawesome_sh_evaluate_static( $probe ) {
  * Values are in double quotes, so double quotes and backslashes in them are
  * escaped (Reporting-Endpoints quotes its addresses); for Apache also "%",
  * which mod_headers reads as the start of a format. Sources cannot contain
- * line breaks (see shawesome_sh_csp_valid_source()).
+ * line breaks or "$" (see shawesome_sh_csp_valid_source()).
  *
  * @param array<string, string> $headers Header name => value.
  * @param bool                  $files   Only for static files.
@@ -864,7 +865,7 @@ function shawesome_sh_snippets( $headers, $files ) {
 		}
 
 		if ( isset( $embed[ $name ] ) ) {
-			$apache[] = "\tHeader always set " . $name . ' ' . $quote( $embed[ $name ] ) . ' "expr=%{THE_REQUEST} =~ ' . $embeds . '"';
+			$apache[] = "\tHeader always set " . $name . ' ' . $quote( $embed[ $name ] ) . ' "expr=' . $skip . ' && %{THE_REQUEST} =~ ' . $embeds . '"';
 		}
 
 		$nginx[] = 'add_header ' . $name . ' ' . $nquote( $value ) . ' always;';

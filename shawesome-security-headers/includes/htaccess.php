@@ -429,7 +429,7 @@ add_action( 'admin_post_shawesome_sh_htaccess', 'shawesome_sh_htaccess_action' )
  * @return bool
  */
 function shawesome_sh_htaccess_exposed() {
-	$response = wp_remote_get( home_url( '/.htaccess' ), array( 'timeout' => 5 ) );
+	$response = wp_safe_remote_get( home_url( '/.htaccess' ), array( 'timeout' => 5 ) );
 
 	return 200 === wp_remote_retrieve_response_code( $response ) && false !== strpos( wp_remote_retrieve_body( $response ), shawesome_sh_htaccess_marker( 'pages' ) );
 }

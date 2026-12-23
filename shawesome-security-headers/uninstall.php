@@ -20,7 +20,6 @@ function shawesome_sh_uninstall_site() {
 	delete_option( 'shawesome_sh_probe' );
 	delete_option( 'shawesome_sh_csp' );
 	delete_option( 'shawesome_sh_reports_seen' );
-	delete_option( 'shawesome_sh_mailed' );
 	delete_option( 'shawesome_sh_schema' );
 	delete_option( 'shawesome_sh_preferences' );
 
@@ -31,7 +30,7 @@ function shawesome_sh_uninstall_site() {
 	$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s OR option_name LIKE %s", $wpdb->esc_like( '_transient_shawesome_sh_' ) . '%', $wpdb->esc_like( '_transient_timeout_shawesome_sh_' ) . '%' ) );
 }
 
-wp_clear_scheduled_hook( 'shawesome_sh_probe' );
+wp_unschedule_hook( 'shawesome_sh_probe' );
 
 // The installation setting "Keep settings and reports when the plugin is deleted".
 $shawesome_sh_install = (array) get_site_option( 'shawesome_sh_install', array() );
@@ -47,6 +46,7 @@ delete_site_option( 'shawesome_sh_install' );
 
 if ( is_multisite() ) {
 	delete_site_option( 'shawesome_sh_probe_offset' );
+	delete_site_option( 'shawesome_sh_probe_queue' );
 	delete_site_option( 'shawesome_sh_network' );
 	delete_site_option( 'shawesome_sh_csp_network' );
 	delete_site_option( 'shawesome_sh_csp_suggestions' );
