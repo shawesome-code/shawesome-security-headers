@@ -547,7 +547,8 @@ function shawesome_sh_csp_policy( $directives ) {
  * Headers for the policies of the network and of the site. Policies with the
  * same mode share a header, separated by a comma, which browsers read as
  * separate policies. The embed template gets no frame-ancestors, as it is
- * made to be framed by other sites.
+ * made to be framed by other sites. upgrade-insecure-requests is only sent
+ * with Enforce: browsers ignore it in a report-only policy and log an error.
  *
  * Each policy reports to its own endpoint: report-uri always, and on HTTPS
  * also report-to with Reporting-Endpoints. Browsers only use the Reporting
@@ -571,7 +572,7 @@ function shawesome_sh_csp_headers( $site, $network, $embed, $urls, $secure ) {
 		'site'    => $site,
 	) as $type => $csp ) {
 		$directives = $csp['directives'];
-		if ( ! empty( $csp['upgrade'] ) ) {
+		if ( ! empty( $csp['upgrade'] ) && 'enforce' === $csp['mode'] ) {
 			$directives['upgrade-insecure-requests'] = 'on';
 		}
 		if ( $embed ) {
