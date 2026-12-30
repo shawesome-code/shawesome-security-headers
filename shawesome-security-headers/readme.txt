@@ -81,6 +81,14 @@ Only when you click "Add to .htaccess". The plugin then writes its own marked bl
 
 The settings, policies, reports and check results of every site, the network minimums and policy, the block in the `.htaccess` and the daily check. With "Keep settings and reports when the plugin is deleted" in the settings, settings, policies and reports stay. Configuration added to the server by hand is not touched.
 
+== Screenshots ==
+
+1. Overview: the headers visitors get, with value, source and rating, and configuration for static files.
+2. Headers: a value per header, each with an explanation.
+3. Content Security Policy: mode, directives and suggestions from the reports.
+4. Reports: violations per day and as a list.
+5. Network: minimum headers for all sites.
+
 == Changelog ==
 
 = 1.0.0 =
